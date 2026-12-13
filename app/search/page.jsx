@@ -2,6 +2,13 @@ import MovieList from '@/components/MovieList';
 import { getMovies } from '@/lib/api';
 import styles from './page.module.css';
 
+export async function generateMetadata({ searchParams }) {
+  const { q } = await searchParams;
+  return {
+    title: `${q} 검색 결과`,
+  };
+}
+
 export default async function Search({ searchParams }) {
   const { q } = await searchParams;
   const movies = await getMovies(q);

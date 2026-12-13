@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import StarRating from './StarRating';
 import styles from './MovieList.module.css';
@@ -12,10 +13,12 @@ export default function MovieList({ movies }) {
       {movies.map((movie) => (
         <li key={movie.id} className={styles.item}>
           <Link className={styles.posterLink} href={`/movies/${movie.id}`}>
-            <img
+            <Image
               className={styles.poster}
               src={movie.posterUrl}
               alt={movie.title}
+              fill
+              sizes="(max-width: 640px) 50vw, 240px"
             />
           </Link>
           <div className={styles.info}>

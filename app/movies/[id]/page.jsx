@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import { getMovie } from '@/lib/api';
 import StarRating from '@/components/StarRating';
 import styles from './page.module.css';
@@ -12,6 +13,15 @@ const labels = {
   },
 };
 
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const movie = await getMovie(id);
+  if (!movie) return {};
+  return {
+    title: movie.title,
+  };
+}
+
 export default async function Movie({ params }) {
   const { id } = await params;
   const movie = await getMovie(id);
@@ -21,10 +31,13 @@ export default async function Movie({ params }) {
     <>
       <div className={styles.header}>
         <div className={styles.posterContainer}>
-          <img
+          <Image
             className={styles.poster}
             src={movie.posterUrl}
             alt={movie.title}
+            fill
+            sizes="260px"
+            priority
           />
         </div>
         <div className={styles.info}>
