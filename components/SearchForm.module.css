@@ -1,0 +1,25 @@
+.searchForm {
+  display: flex;
+  flex: 1;
+  max-width: 420px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #4a4640;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  background: #2c2925;
+  color: #ffffff;
+}
+
+.button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}

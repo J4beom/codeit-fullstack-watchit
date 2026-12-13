@@ -1,0 +1,8 @@
+.heading {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+
+.keyword {
+  color: var(--accent);
+}

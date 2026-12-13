@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import styles from './SearchForm.module.css';
 
 export default function SearchForm({ initialValue = '' }) {
   const [value, setValue] = useState(initialValue);
@@ -21,14 +22,15 @@ export default function SearchForm({ initialValue = '' }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.searchForm} onSubmit={handleSubmit}>
       <input
+        className={styles.input}
         name="q"
         value={value}
         onChange={handleChange}
         placeholder="영화 제목 검색"
       />
-      <button>검색</button>
+      <button className={styles.button}>검색</button>
     </form>
   );
 }

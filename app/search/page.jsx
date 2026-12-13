@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import SearchForm from '@/components/SearchForm';
+import MovieList from '@/components/MovieList';
 import { getMovies } from '@/lib/api';
+import styles from './page.module.css';
 
 export default async function Search({ searchParams }) {
   const { q } = await searchParams;
@@ -8,16 +8,10 @@ export default async function Search({ searchParams }) {
 
   return (
     <>
-      <h1>watchit</h1>
-      <SearchForm initialValue={q} />
-      <h2>{q} 검색 결과</h2>
-      <ul>
-        {movies.map((movie) => (
-          <li key={movie.id}>
-            <Link href={`/movies/${movie.id}`}>{movie.title}</Link>
-          </li>
-        ))}
-      </ul>
+      <h1 className={styles.heading}>
+        <span className={styles.keyword}>{q}</span> 검색 결과
+      </h1>
+      <MovieList movies={movies} />
     </>
   );
 }

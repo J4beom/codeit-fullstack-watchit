@@ -1,0 +1,11 @@
+.starRating {
+  letter-spacing: 1px;
+}
+
+.on {
+  color: var(--star);
+}
+
+.off {
+  color: var(--line);
+}
