@@ -41,7 +41,7 @@ export default async function Movie({ params }) {
             alt={movie.title}
             fill
             sizes="260px"
-            priority
+            preload
           />
         </div>
         <div className={styles.info}>

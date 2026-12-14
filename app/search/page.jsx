@@ -5,7 +5,7 @@ import styles from './page.module.css';
 export async function generateMetadata({ searchParams }) {
   const { q } = await searchParams;
   return {
-    title: `${q} 검색 결과`,
+    title: q ? `${q} 검색 결과` : '검색',
   };
 }
 
