@@ -3,7 +3,7 @@ import StarRating from './StarRating';
 import styles from './MovieReviewList.module.css';
 
 const labels = {
-  sex: {
+  gender: {
     male: '남성',
     female: '여성',
   },
@@ -13,7 +13,7 @@ function MovieReview({ movieReview }) {
   return (
     <li className={styles.movieReview}>
       <div className={styles.date}>{formatDate(movieReview.createdAt)}</div>
-      <div>{labels.sex[movieReview.sex]}</div>
+      <div>{labels.gender[movieReview.gender]}</div>
       <div className={styles.age}>{movieReview.age}대</div>
       <StarRating value={movieReview.starRating} />
     </li>
