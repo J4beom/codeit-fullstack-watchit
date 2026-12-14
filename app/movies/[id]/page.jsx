@@ -90,7 +90,7 @@ export default async function Movie({ params }) {
           <form className={styles.reviewForm}>
             <label className={styles.label}>
               성별
-              <select name="sex">
+              <select name="gender">
                 <option value="male">남성</option>
                 <option value="female">여성</option>
               </select>
