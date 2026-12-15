@@ -22,12 +22,12 @@ npm run dev    # http://localhost:3000
 
 | 브랜치 | 수업 실습 |
 | --- | --- |
-| `1-skeleton` | #1 Watchit 뼈대 만들기 |
-| `2-search` | #2 검색창으로 페이지 이동하기 |
+| `1-skeleton` | #1 Watchit 기본 구조 만들기 |
+| `2-search` | #2 검색창 구현하기 |
 | `3-api` | #3 서버 컴포넌트로 API 연동하기 |
 | `4-common-ui` | #4 공통 UI 만들기 |
 | `5-polish` | #5 사이트 다듬기 |
-| `6-rendering` | #6 빌드 결과로 렌더링 방식 확인하기 |
+| `6-rendering` | #6 정적 · 동적 렌더링 적용하기 |
 | `7-review` | #7 서버 액션으로 리뷰 남기기 |
 
 다음 실습으로 옮길 때는 지금 작업을 커밋한 뒤 시작 브랜치에서 새 브랜치를 만듭니다.
@@ -40,9 +40,11 @@ git switch -c practice-3 origin/3-api
 npm install
 ```
 
-## 배포하기 (Vercel)
+## 프로덕션 모드로 확인하기
 
-1. 실습을 마친 브랜치를 내 저장소에 푸시합니다. `git push -u origin practice-5`
-2. 내 저장소의 **Settings → General → Default branch**를 `practice-5`로 바꿉니다. Vercel은 `main` 브랜치가 없으면 저장소의 기본 브랜치를 배포합니다.
-3. Vercel에서 내 저장소를 Import하고 Deploy합니다.
-4. 이후에는 커밋하고 `git push`하면 자동으로 다시 배포됩니다.
+개발 서버를 `Ctrl+C`로 끄고 빌드한 뒤 실행합니다. 코드를 고치면 다시 빌드해야 반영됩니다.
+
+```shell
+npm run build
+npm run start  # http://localhost:3000
+```

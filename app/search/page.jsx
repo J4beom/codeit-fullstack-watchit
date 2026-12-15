@@ -1,9 +1,12 @@
+import { redirect } from 'next/navigation';
 import MovieList from '@/components/MovieList';
 import { getMovies } from '@/lib/api';
 import styles from './page.module.css';
 
 export default async function Search({ searchParams }) {
   const { q } = await searchParams;
+  if (!q) redirect('/');
+
   const movies = await getMovies(q);
 
   return (
